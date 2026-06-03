@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD 1 - Mengenali Kearifan Lokal di Sekitar Kita</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --hijau: #1D9E75;
+    --hijau-muda: #E1F5EE;
+    --hijau-tua: #085041;
+    --kuning: #EF9F27;
+    --kuning-muda: #FAEEDA;
+    --merah: #D85A30;
+    --merah-muda: #FAECE7;
+    --biru: #378ADD;
+    --biru-muda: #E6F1FB;
+    --ungu: #7F77DD;
+    --ungu-muda: #EEEDFE;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .header-banner {
+    background: linear-gradient(135deg, var(--hijau-tua) 0%, var(--hijau) 60%, #1D9E75 100%);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .lkpd-label {
+    display: inline-block;
+    background: var(--kuning);
+    color: #412402;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .header-banner h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-banner p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .icons-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .icon-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .wave-divider {
+    height: 50px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+    position: relative;
+    margin-top: -1px;
+  }
+
+  .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .info-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--hijau-muda);
+    box-shadow: 0 4px 20px rgba(29,158,117,0.08);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .info-item label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--hijau);
+    margin-bottom: 4px;
+  }
+
+  .info-item input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--hijau-muda);
+    background: transparent;
+    padding: 4px 2px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .info-item input:focus { border-bottom-color: var(--hijau); }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+  }
+
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--hijau);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.2rem;
+    color: var(--hijau-tua);
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1.5px solid #e8f5e9;
+  }
+
+  .tujuan-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tujuan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--hijau-muda);
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .tujuan-list li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 22px; height: 22px;
+    background: var(--hijau-muda);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--hijau);
+    font-weight: 900;
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  .petunjuk-box {
+    background: var(--kuning-muda);
+    border: 2px solid var(--kuning);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .petunjuk-box h3 {
+    font-family: 'Fredoka One', sans-serif;
+    color: #633806;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .petunjuk-box p {
+    font-size: 0.9rem;
+    color: #633806;
+    line-height: 1.6;
+  }
+
+  .kearifan-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--hijau-muda);
+    box-shadow: 0 2px 12px rgba(29,158,117,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kearifan-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+    background: var(--hijau);
+    border-radius: 20px 0 0 20px;
+  }
+
+  .kearifan-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+    padding-left: 0.5rem;
+  }
+
+  .kearifan-num {
+    background: var(--hijau);
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .kearifan-header h3 {
+    font-family: 'Fredoka One', sans-serif;
+    color: var(--hijau-tua);
+    font-size: 1rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-left: 0.5rem;
+  }
+
+  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-field { margin-bottom: 0; }
+
+  .form-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--hijau);
+    margin-bottom: 6px;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    background: var(--hijau-muda);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--hijau);
+    background: white;
+  }
+
+  .form-full { grid-column: 1 / -1; }
+
+  .refleksi-area {
+    background: var(--ungu-muda);
+    border: 2px solid var(--ungu);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .refleksi-area h3 {
+    font-family: 'Fredoka One', sans-serif;
+    color: #26215C;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .refleksi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .refleksi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .refleksi-item input[type="checkbox"] {
+    width: 20px; height: 20px;
+    accent-color: var(--ungu);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .refleksi-item label {
+    font-size: 0.9rem;
+    color: #333;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .submit-area {
+    text-align: center;
+    padding: 2rem 0 1rem;
+  }
+
+  .btn-submit {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-tua) 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(29,158,117,0.3);
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(29,158,117,0.4);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  .success-msg {
+    display: none;
+    background: var(--hijau-muda);
+    border: 2px solid var(--hijau);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  .success-msg h3 {
+    font-family: 'Fredoka One', sans-serif;
+    color: var(--hijau-tua);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .success-msg p { color: var(--hijau-tua); font-size: 0.9rem; }
+
+  .progress-bar-wrap {
+    background: var(--hijau-muda);
+    border-radius: 30px;
+    height: 10px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hijau) 0%, var(--kuning) 100%);
+    border-radius: 30px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--hijau);
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+
+  .decorative-pattern {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .pattern-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #aaa;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="lkpd-label">LKPD 1 · IPAS Kelas V</div>
+  <h1>🌏 Mengenali Kearifan Lokal<br>di Sekitar Kita</h1>
+  <p>Fase C · Semester II · Keragaman Budaya & Kearifan Lokal</p>
+  <div class="icons-row">
+    <div class="icon-badge">🔍 Mengamati</div>
+    <div class="icon-badge">📝 Mengidentifikasi</div>
+    <div class="icon-badge">🤝 Diskusi Kelompok</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="progress-label" id="progress-label">0% selesai</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- IDENTITAS -->
+  <div class="info-card">
+    <div class="section-title" style="margin-bottom: 1rem;">
+      <div class="step-num">i</div>
+      <h2>Identitas Kelompok</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <label>Nama Kelompok</label>
+        <input type="text" id="nama-kelompok" placeholder="Contoh: Kelompok Garuda" class="tracked-input">
+      </div>
+      <div class="info-item">
+        <label>Kelas</label>
+        <input type="text" id="kelas" value="V" class="tracked-input">
+      </div>
+      <div class="info-item">
+        <label>Anggota 1</label>
+        <input type="text" id="anggota1" placeholder="Nama siswa" class="tracked-input">
+      </div>
+      <div class="info-item">
+        <label>Anggota 2</label>
+        <input type="text" id="anggota2" placeholder="Nama siswa" class="tracked-input">
+      </div>
+      <div class="info-item">
+        <label>Anggota 3</label>
+        <input type="text" id="anggota3" placeholder="Nama siswa" class="tracked-input">
+      </div>
+      <div class="info-item">
+        <label>Anggota 4</label>
+        <input type="text" id="anggota4" placeholder="Nama siswa" class="tracked-input">
+      </div>
+    </div>
+  </div>
+
+  <!-- TUJUAN -->
+  <div class="card">
+    <div class="section-title">
+      <div class="step-num">🎯</div>
+      <h2>Tujuan Pembelajaran</h2>
+    </div>
+    <ul class="tujuan-list">
+      <li><div class="check-icon">✓</div>Mengidentifikasi bentuk-bentuk kearifan lokal di lingkungan tempat tinggal</li>
+      <li><div class="check-icon">✓</div>Menjelaskan nilai-nilai yang terkandung dalam kearifan lokal</li>
+      <li><div class="check-icon">✓</div>Menunjukkan sikap menghargai keragaman budaya di lingkungan sekitar</li>
+    </ul>
+  </div>
+
+  <!-- PETUNJUK -->
+  <div class="petunjuk-box">
+    <h3>📋 Petunjuk Mengerjakan</h3>
+    <p>Diskusikan bersama kelompokmu! Temukan <strong>minimal 3 bentuk kearifan lokal</strong> yang kamu ketahui dari lingkungan tempat tinggal. Isi setiap kolom dengan teliti — nama, daerah asal, wujud/bentuk, dan nilai yang terkandung. Semangat ya! 🌟</p>
+  </div>
+
+  <!-- TAHAP 1: PENGAMATAN -->
+  <div class="card">
+    <div class="section-title">
+      <div class="step-num">1</div>
+      <h2>Ayo Amati! Apa yang kamu lihat?</h2>
+    </div>
+    <p style="color: #555; font-size: 0.9rem; margin-bottom: 1rem; padding-left: 0.5rem;">Setelah mengamati gambar dan video yang ditampilkan guru, tuliskan 3 hal menarik yang kamu temukan!</p>
+    <div style="padding-left: 0.5rem;">
+      <div class="form-field" style="margin-bottom: 10px;">
+        <label>Hal Menarik ke-1 ✨</label>
+        <input type="text" id="amati1" placeholder="Tuliskan di sini..." class="tracked-input">
+      </div>
+      <div class="form-field" style="margin-bottom: 10px;">
+        <label>Hal Menarik ke-2 ✨</label>
+        <input type="text" id="amati2" placeholder="Tuliskan di sini..." class="tracked-input">
+      </div>
+      <div class="form-field">
+        <label>Hal Menarik ke-3 ✨</label>
+        <input type="text" id="amati3" placeholder="Tuliskan di sini..." class="tracked-input">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAHAP 2: PERTANYAAN -->
+  <div class="card">
+    <div class="section-title">
+      <div class="step-num">2</div>
+      <h2>Ayo Bertanya! Apa yang ingin kamu tahu?</h2>
+    </div>
+    <p style="color: #555; font-size: 0.9rem; margin-bottom: 1rem; padding-left: 0.5rem;">Tuliskan 2 pertanyaan yang muncul setelah mengamati tayangan tadi!</p>
+    <div style="padding-left: 0.5rem;">
+      <div class="form-field" style="margin-bottom: 10px;">
+        <label>Pertanyaan 1 ❓</label>
+        <input type="text" id="tanya1" placeholder="Aku ingin tahu tentang..." class="tracked-input">
+      </div>
+      <div class="form-field">
+        <label>Pertanyaan 2 ❓</label>
+        <input type="text" id="tanya2" placeholder="Aku penasaran tentang..." class="tracked-input">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAHAP 3: DATA KEARIFAN LOKAL -->
+  <div class="card">
+    <div class="section-title">
+      <div class="step-num">3</div>
+      <h2>Yuk, Temukan Kearifan Lokal!</h2>
+    </div>
+    <p style="color: #555; font-size: 0.9rem; margin-bottom: 1.5rem; padding-left: 0.5rem;">Isi tabel kearifan lokal di bawah ini bersama kelompokmu. Temukan minimal 3! 🕵️</p>
+
+    <!-- Kearifan 1 -->
+    <div class="kearifan-card">
+      <div class="kearifan-header">
+        <div class="kearifan-num">1</div>
+        <h3>Kearifan Lokal Pertama</h3>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>🏷️ Nama Kearifan Lokal</label>
+          <input type="text" id="kl1-nama" placeholder="Contoh: Gotong Royong" class="tracked-input">
+        </div>
+        <div class="form-field">
+          <label>📍 Daerah Asal</label>
+          <input type="text" id="kl1-daerah" placeholder="Contoh: Seluruh Indonesia" class="tracked-input">
+        </div>
+        <div class="form-field form-full">
+          <label>🎭 Bentuk / Wujudnya</label>
+          <textarea id="kl1-bentuk" rows="2" placeholder="Deskripsikan bagaimana kearifan lokal ini dilakukan..." class="tracked-input"></textarea>
+        </div>
+        <div class="form-field form-full">
+          <label>💡 Nilai yang Terkandung</label>
+          <input type="text" id="kl1-nilai" placeholder="Contoh: Kebersamaan, solidaritas, dll." class="tracked-input">
+        </div>
+      </div>
+    </div>
+
+    <!-- Kearifan 2 -->
+    <div class="kearifan-card" style="--hijau: #0F6E56; --hijau-muda: #d0f0e6;">
+      <div class="kearifan-header">
+        <div class="kearifan-num" style="background: #0F6E56;">2</div>
+        <h3>Kearifan Lokal Kedua</h3>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>🏷️ Nama Kearifan Lokal</label>
+          <input type="text" id="kl2-nama" placeholder="Contoh: Subak" class="tracked-input">
+        </div>
+        <div class="form-field">
+          <label>📍 Daerah Asal</label>
+          <input type="text" id="kl2-daerah" placeholder="Contoh: Bali" class="tracked-input">
+        </div>
+        <div class="form-field form-full">
+          <label>🎭 Bentuk / Wujudnya</label>
+          <textarea id="kl2-bentuk" rows="2" placeholder="Deskripsikan..." class="tracked-input"></textarea>
+        </div>
+        <div class="form-field form-full">
+          <label>💡 Nilai yang Terkandung</label>
+          <input type="text" id="kl2-nilai" placeholder="Nilai-nilainya..." class="tracked-input">
+        </div>
+      </div>
+    </div>
+
+    <!-- Kearifan 3 -->
+    <div class="kearifan-card" style="border-color: var(--biru-muda);">
+      <div class="kearifan-header">
+        <div class="kearifan-num" style="background: var(--biru);">3</div>
+        <h3>Kearifan Lokal Ketiga</h3>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label style="color: var(--biru);">🏷️ Nama Kearifan Lokal</label>
+          <input type="text" id="kl3-nama" placeholder="Contoh: Sasi" class="tracked-input" style="background: var(--biru-muda);">
+        </div>
+        <div class="form-field">
+          <label style="color: var(--biru);">📍 Daerah Asal</label>
+          <input type="text" id="kl3-daerah" placeholder="Contoh: Maluku & Papua" class="tracked-input" style="background: var(--biru-muda);">
+        </div>
+        <div class="form-field form-full">
+          <label style="color: var(--biru);">🎭 Bentuk / Wujudnya</label>
+          <textarea id="kl3-bentuk" rows="2" placeholder="Deskripsikan..." class="tracked-input" style="background: var(--biru-muda);"></textarea>
+        </div>
+        <div class="form-field form-full">
+          <label style="color: var(--biru);">💡 Nilai yang Terkandung</label>
+          <input type="text" id="kl3-nilai" placeholder="Nilai-nilainya..." class="tracked-input" style="background: var(--biru-muda);">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KESIMPULAN -->
+  <div class="card">
+    <div class="section-title">
+      <div class="step-num">4</div>
+      <h2>Kesimpulanku</h2>
+    </div>
+    <p style="color: #555; font-size: 0.9rem; margin-bottom: 1rem; padding-left: 0.5rem;">Berdasarkan hasil diskusi kelompokmu, tuliskan kesimpulan tentang apa itu kearifan lokal!</p>
+    <div style="padding-left: 0.5rem;">
+      <div class="form-field">
+        <label>Kesimpulan Kelompok</label>
+        <textarea id="kesimpulan" rows="4" placeholder="Kearifan lokal adalah... Kami menyimpulkan bahwa..." class="tracked-input"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLEKSI -->
+  <div class="refleksi-area">
+    <h3>🌟 Refleksi Diri — Apa yang sudah aku pelajari?</h3>
+    <div class="refleksi-list">
+      <div class="refleksi-item">
+        <input type="checkbox" id="r1" class="tracked-input">
+        <label for="r1">Saya sudah bisa menyebutkan minimal 3 contoh kearifan lokal dengan benar</label>
+      </div>
+      <div class="refleksi-item">
+        <input type="checkbox" id="r2" class="tracked-input">
+        <label for="r2">Saya memahami apa yang dimaksud dengan kearifan lokal</label>
+      </div>
+      <div class="refleksi-item">
+        <input type="checkbox" id="r3" class="tracked-input">
+        <label for="r3">Saya bisa menjelaskan nilai-nilai dalam kearifan lokal</label>
+      </div>
+      <div class="refleksi-item">
+        <input type="checkbox" id="r4" class="tracked-input">
+        <label for="r4">Saya aktif berdiskusi dan bekerja sama dalam kelompok</label>
+      </div>
+      <div class="refleksi-item">
+        <input type="checkbox" id="r5" class="tracked-input">
+        <label for="r5">Saya menghargai pendapat teman saat berdiskusi</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-submit" onclick="submitLKPD()">🚀 Kirim Jawaban Kelompok</button>
+    <div class="success-msg" id="success-msg">
+      <h3>🎉 Luar Biasa! Jawaban Berhasil Dikirim!</h3>
+      <p>Kalian adalah Detektif Budaya yang hebat! Terus jaga dan lestarikan kearifan lokal Indonesia ya! 🌏🇮🇩</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>LKPD 1 · IPAS Kelas V · Keragaman Budaya & Kearifan Lokal · Fase C · TA 2026/2027</footer>
+
+<script>
+function updateProgress() {
+  const inputs = document.querySelectorAll('.tracked-input');
+  let filled = 0;
+  inputs.forEach(inp => {
+    if (inp.type === 'checkbox') { if (inp.checked) filled++; }
+    else if (inp.value.trim().length > 0) filled++;
+  });
+  const pct = Math.round((filled / inputs.length) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '% selesai';
+}
+
+document.querySelectorAll('.tracked-input').forEach(inp => {
+  inp.addEventListener('input', updateProgress);
+  inp.addEventListener('change', updateProgress);
+});
+
+function submitLKPD() {
+  const nama = document.getElementById('nama-kelompok').value.trim();
+  const kl1 = document.getElementById('kl1-nama').value.trim();
+  const kl2 = document.getElementById('kl2-nama').value.trim();
+  const kl3 = document.getElementById('kl3-nama').value.trim();
+
+  if (!nama) { alert('Mohon isi Nama Kelompok terlebih dahulu! 😊'); return; }
+  if (!kl1 || !kl2 || !kl3) { alert('Wah, belum lengkap nih! Isi minimal 3 kearifan lokal dulu ya! 🕵️'); return; }
+
+  document.getElementById('success-msg').style.display = 'block';
+  document.querySelector('.btn-submit').style.display = 'none';
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+updateProgress();
+</script>
+</body>
+</html>
